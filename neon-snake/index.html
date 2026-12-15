@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1017">
+  <meta name="description" content="NEON SNAKE — 深色霓虹貪食蛇。支援鍵盤與觸控，無需安裝，立即挑戰你的最高紀錄。">
+  <title>NEON SNAKE · 霓虹貪食蛇</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="engine.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="app">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="NEON SNAKE 首頁">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M28 9H16a7 7 0 0 0 0 14h8a5 5 0 0 1 0 10H12M28 9v7h-7" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="7" r="1.5" fill="#0b1017"/></svg>
+        <span>NEON<span class="brand-light">SNAKE</span><small>THE CLASSIC. RECHARGED.</small></span>
+      </a>
+      <div class="header-right"><span class="online"><i></i> SYSTEM ONLINE</span><span class="edition">ARCADE / 001</span></div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div><p class="eyebrow"><span></span> A LITTLE NOSTALGIA. A NEW HIGH.</p><h1 id="page-title">經典貪食蛇<span>，</span>再玩一局。</h1><p class="intro-copy">吃下光點，越過自己。你的下一個紀錄，從這裡開始。</p></div>
+        <span class="intro-tag"><span class="tag-dot"></span> FREE TO PLAY<span class="tag-divider">/</span>無限挑戰</span>
+      </section>
+
+      <div class="game-layout">
+        <section class="arena-panel" aria-label="遊戲區域">
+          <div class="arena-toolbar"><div class="arena-title"><span class="status-dot" id="status-dot"></span><span id="game-status">準備就緒</span></div><div class="arena-meta"><span>24 × 24</span><span class="meta-divider"></span><span id="level-label">LEVEL 01</span></div></div>
+          <div class="board-wrap" id="board-wrap">
+            <canvas id="game-canvas" width="576" height="576" role="img" aria-label="貪食蛇遊戲棋盤，使用方向鍵或下方觸控按鈕控制"></canvas>
+            <div class="board-overlay" id="board-overlay">
+              <div class="overlay-content">
+                <div class="overlay-symbol" id="overlay-symbol" aria-hidden="true">↗</div>
+                <p class="overlay-eyebrow" id="overlay-eyebrow">ONE MORE BITE.</p>
+                <h2 id="overlay-title">準備出發？</h2>
+                <p class="overlay-copy" id="overlay-copy">從一小步，走向你的新紀錄。</p>
+                <button class="button primary overlay-button" id="overlay-action" type="button"><span id="overlay-action-label">開始遊戲</span><span aria-hidden="true">→</span></button>
+                <span class="overlay-hint" id="overlay-hint">或按 Enter 開始</span>
+              </div>
+            </div>
+          </div>
+          <div class="arena-footer"><span><i class="legend-snake"></i> YOU</span><span><i class="legend-food"></i> FOOD <b>+10</b></span><span class="arena-footer-note">STAY HUNGRY. STAY SHARP.</span></div>
+          <div class="game-actions">
+            <button class="button primary" id="play-button" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path id="play-icon" d="M7 4.5 15 10l-8 5.5z" fill="currentColor"/></svg><span id="play-label">開始遊戲</span><kbd id="play-key">ENTER</kbd></button>
+            <button class="button secondary" id="restart-button" type="button" aria-label="重新開始遊戲"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 6.5A6 6 0 1 1 4 12M4 3v4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>重新開始</span><kbd>R</kbd></button>
+            <div class="direction-pad mobile-pad" role="group" aria-label="手機方向控制">
+              <button class="direction up" data-direction="up" type="button" aria-label="向上">↑</button>
+              <button class="direction left" data-direction="left" type="button" aria-label="向左">←</button>
+              <span class="pad-center" aria-hidden="true">✦</span>
+              <button class="direction right" data-direction="right" type="button" aria-label="向右">→</button>
+              <button class="direction down" data-direction="down" type="button" aria-label="向下">↓</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar" aria-label="分數與操作說明">
+          <section class="score-card panel"><div class="card-label"><span>目前分數</span><span class="micro">YOUR SCORE</span></div><div class="current-score" id="score">000</div><div class="score-bottom"><span class="small-lightning">ϟ</span><span>每一口，離紀錄更近一步。</span></div></section>
+          <section class="best-card panel"><div class="record-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 4h8v7a4 4 0 0 1-8 0V4ZM8 6H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v5m-4 0h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="best-label">最高紀錄 <span>PERSONAL BEST</span></span><strong id="best-score">000</strong></div><span class="new-best" id="new-best" hidden>NEW</span></section>
+          <section class="pace-card panel"><div class="card-label"><span>節奏</span><span class="pace-value" id="pace-value">1.0×</span></div><div class="pace-bars" id="pace-bars" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>每得 30 分，挑戰再加速。</p></section>
+          <section class="controls-card panel"><div class="card-label"><span>掌握方向</span><span class="micro">HOW TO PLAY</span></div>
+            <div class="direction-pad" role="group" aria-label="觸控方向控制">
+              <button class="direction up" data-direction="up" type="button" aria-label="向上">↑</button>
+              <button class="direction left" data-direction="left" type="button" aria-label="向左">←</button>
+              <span class="pad-center" aria-hidden="true">✦</span>
+              <button class="direction right" data-direction="right" type="button" aria-label="向右">→</button>
+              <button class="direction down" data-direction="down" type="button" aria-label="向下">↓</button>
+            </div>
+            <p class="direction-caption">鍵盤方向鍵 / 點按控制</p>
+            <div class="shortcut"><span>暫停 / 繼續</span><span><kbd>SPACE</kbd><span class="shortcut-or">或</span><kbd>P</kbd></span></div>
+            <div class="shortcut"><span>重新開始</span><kbd>R</kbd></div>
+            <div class="rules-note"><span aria-hidden="true">↳</span><p>別撞上牆壁或自己。<br>保持前進，無法直接反向。</p></div>
+          </section>
+          <button class="sound-button" id="sound-button" type="button" aria-pressed="false"><span id="sound-icon" aria-hidden="true">♫</span><span id="sound-label">音效已關閉</span><span class="sound-switch" aria-hidden="true"><i></i></span></button>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer"><span><span class="footer-mark">✦</span> BUILT FOR THE NEXT HIGH SCORE.</span><span>紀錄儲存在此瀏覽器 <span class="footer-dot">·</span> <span id="footer-state">隨時開始</span></span></footer>
+  </div>
+  <div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><div class="noscript">請啟用瀏覽器的 JavaScript，才能開始遊戲。</div></noscript>
+</body>
+</html>
